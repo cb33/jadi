@@ -40,6 +40,7 @@ RUN DEBIAN_FRONTEND=noninteractive apt-get install -yq \
     iputils-ping \
     ipvsadm \
     jq \
+    kmod \
     libffi-dev \
     libssl-dev \
     lsb-release \
@@ -47,7 +48,6 @@ RUN DEBIAN_FRONTEND=noninteractive apt-get install -yq \
     mtr \
     mydumper \
     ncdu \
-    pigz \
     neovim \
     net-tools \
     netcat-openbsd \
@@ -56,6 +56,7 @@ RUN DEBIAN_FRONTEND=noninteractive apt-get install -yq \
     ngrep \
     nmap \
     openssl \
+    pigz \
     procps \
     pv \
     python3 \
@@ -78,6 +79,8 @@ RUN DEBIAN_FRONTEND=noninteractive apt-get install -yq \
     util-linux \
     vim \
     wget \
+    wireguard \
+    wireguard-tools \
     yq \
     zst \
     zstd
