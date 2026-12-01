@@ -10,80 +10,9 @@ RUN apt update
 #RUN DEBIAN_FRONTEND=noninteractive apt-get -o Acquire::http::proxy=http://localhost:3142
 
 RUN DEBIAN_FRONTEND=noninteractive apt-get install -yq \
-    apache2-utils \
-    aria2 \
-    bash \
-    bind9-dnsutils \
-    bird \
-    bridge-utils \
-    build-essential \
-    curl \
-    dhcping \
-    dnsutils \
-    ethtool \
-    file \
     fish \
-    fping \
-    gdu \
-    git \
-    gnupg \
     golang \
-    htop \
-    httpie \
-    iftop \
-    iotop \
-    iperf3 \
-    iproute2 \
-    ipset \
-    iptables \
-    iptraf-ng \
-    iputils-ping \
-    ipvsadm \
-    jq \
-    kmod \
-    libffi-dev \
-    libssl-dev \
-    lsb-release \
-    mc \
-    mtr \
-    mydumper \
-    ncdu \
-    neovim \
-    net-tools \
-    netcat-openbsd \
-    netcat-traditional \
-    nftables \
-    ngrep \
-    nmap \
-    openssl \
-    pigz \
-    procps \
-    pv \
-    python3 \
-    python3-dev \
-    python3-pip \
-    python3-setuptools \
-    python3-venv \
-    rsync \
-    socat \
-    sshfs \
-    strace \
-    swaks \
-    tcpdump \
-    tcptraceroute \
-    termshark \
-    tmux \
-    traceroute \
-    tree \
-    tshark \
-    util-linux \
-    vim \
-    wget \
-    wireguard \
-    wireguard-tools \
-    yq \
-    zst \
-    zstd
+    mc
 
 # install latest taskfile (https://taskfile.dev/)
 RUN go install github.com/go-task/task/v3/cmd/task@latest
