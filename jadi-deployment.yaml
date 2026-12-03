@@ -1,0 +1,50 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: jadi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: jadi
+  namespace: jadi
+  labels:
+    app: jadi
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: jadi
+  template:
+    metadata:
+      labels:
+        app: jadi
+    spec:
+      containers:
+      - name: jadi
+        image: cb33/jadi
+        stdin: true
+        tty: true
+        # Add resource limits if needed
+        # resources:
+        #   limits:
+        #     memory: "512Mi"
+        #     cpu: "500m"
+          #
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: jadi
+  namespace: jadi
+  labels:
+    app: jadi
+spec:
+  selector:
+    app: jadi
+  ports:
+  - port: 80
+    targetPort: 80
+    name: web
+  type: ClusterIP

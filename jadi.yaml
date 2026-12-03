@@ -1,0 +1,25 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: jadi
+
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: jadi
+  namespace: jadi
+spec:
+  containers:
+  - name: jadi
+    image: docker.io/cb33/jadi:latest
+    imagePullPolicy: IfNotPresent
+  #  volumeMounts:
+  #  - name: vol1
+  #    mountPath: /data
+  #  ports:
+  #  - containerPort: 80
+  #volumes:
+  #- name: vol1
+  #  persistentVolumeClaim:
+  #    claimName: pvc-name
