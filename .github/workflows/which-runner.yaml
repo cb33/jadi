@@ -1,0 +1,13 @@
+name: Test Runner
+
+# https://docs.github.com/en/actions/reference/workflows-and-actions/variables
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: [self-hosted, linux, x64]
+    steps:
+      - name: Which runner?
+        run: 'echo "Running on: $RUNNER_NAME ($RUNNER_OS/$RUNNER_ARCH)"'
