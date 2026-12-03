@@ -2,9 +2,9 @@ name: MegaLinter
 
 on:
   push:
-    branches: [ main ]
+    branches: [main]
   pull_request:
-    branches: [ main ]
+    branches: [main]
   workflow_dispatch:
 
 jobs:
@@ -23,6 +23,6 @@ jobs:
         id: ml
         uses: oxsecurity/megalinter@v10
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{secrets.GITHUB_TOKEN}}
           VALIDATE_ALL_CODEBASE: >-
             ${{ github.event_name == 'push' || contains(github.event.pull_request.head.repo.full_name || '', github.repository) }}
