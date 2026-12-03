@@ -1,0 +1,38 @@
+# MegaLinter configuration
+# Reference: https://megalinter.io/latest/configuration/
+# All keys are UPPERCASE. Per-linter keys follow the pattern
+#   <LINTER>_ARGUMENTS, <LINTER>_FILTER_REGEX_EXCLUDE, <LINTER>_FILE_EXTENSIONS, ...
+#
+# FILENAME: MegaLinter reads `.mega-linter.yml` by default.
+# If you keep this file named `.megalinter.yaml`, also add to the workflow step env:
+#   MEGALINTER_CONFIG: .megalinter.yaml
+
+# Show how long each linter took (useful while tuning)
+SHOW_ELAPSED_TIME: true
+
+# --- Focus on this repo (Dockerfile, *.sh, *.js, *.md, *.yml) ---
+# MegaLinter auto-disables linters whose file type isn't present, so there's
+# nothing to disable for PYTHON/GO/etc. Only the repository-wide scanners run
+# regardless of file type, so those are the ones worth trimming.
+
+# Heavy repo-wide scanners: each downloads a large DB on first use (slow).
+# Re-enable any you want; keep GITLEAKS (fast + catches secrets).
+DISABLE_LINTERS:
+  - REPOSITORY_TRIVY
+  - REPOSITORY_GRYPE
+  - REPOSITORY_KICS
+  - REPOSITORY_SEMGREP
+
+# --- Options (uncomment / adjust to taste) ---
+
+# Run a linter but don't fail the build on its findings
+# DISABLE_ERRORS_LINTERS:
+#   - YAML_YAMLLINT
+#   - MARKDOWN_RUMDL
+
+# Exclude a path from every linter (MegaLinter already skips .git, node_modules)
+# FILTER_REGEX_EXCLUDE: '(dist/|build/)'
+
+# hadolint: silence noisy Dockerfile rules (MegaLinter itself ignores this same
+# set). Leave commented to keep default strictness.
+# DOCKERFILE_HADOLINT_ARGUMENTS: "--ignore DL3003 --ignore DL3006"

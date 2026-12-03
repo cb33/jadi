@@ -6,9 +6,10 @@ FROM ubuntu:latest AS base
 RUN ln -fs /usr/share/zoneinfo/Europe/Berlin /etc/localtime
 
 # Basic Tools
-RUN apt update
+RUN apt-get update
 #RUN DEBIAN_FRONTEND=noninteractive apt-get -o Acquire::http::proxy=http://localhost:3142
 
+#RUN DEBIAN_FRONTEND=noninteractive apt-get install --no-install-recommends -yq \
 RUN DEBIAN_FRONTEND=noninteractive apt-get install -yq \
     fish \
     golang \
@@ -29,7 +30,7 @@ RUN go install github.com/go-task/task/v3/cmd/task@latest
 #    && apt-get install -yq mysql-shell \
 #    && apt-get full-ugrade -y
 
-##RUN apt update
+##RUN apt-get update
 ##RUN DEBIAN_FRONTEND=noninteractive apt install -yq \
 ##    mysql-shell
 

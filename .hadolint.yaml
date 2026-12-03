@@ -1,0 +1,16 @@
+# hadolint configuration — read by MegaLinter as `.hadolint.yaml`
+# Docs: https://github.com/hadolint/hadolint#configure
+# Valid keys: failure-threshold, ignored, trustedRegistries, override
+
+# Only hard errors fail the run; warnings are reported but don't block.
+failure-threshold: error
+
+# Skip rules that match this Dockerfile's deliberate choices.
+# Add any other rule IDs here as hadolint reports them.
+ignored:
+  - DL3007   # "latest is prone to errors"      -> we deliberately use ubuntu:latest
+  - DL3008   # "pin versions in apt-get install" -> intentionally unpinned debug image
+
+# (optional) treat a registry as trusted so its images aren't flagged:
+# trustedRegistries:
+#   - 'docker.io'
